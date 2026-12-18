@@ -21,7 +21,7 @@ with an EMPTY plan.
   and types, the welded rules. `docs/dear-liza/dear-liza.txt` -- why a
   needs cycle silently hides its items. `notes/skills.md` -- how the
   skills are written.
-- `.claude/skills/` -- the plan skills for Claude Code: plan-find,
+- `.claude/skills/` -- canonical plan skills for Claude Code.\n- `.agents/skills/` -- Codex-discoverable symlinks to those same skills;\n  the skill files are shared, not copied.\n- `AGENTS.md` -- repository guidance and skill routing for Codex.\n- The plan skills include plan-find,
   plan-write-back, plan-blame, plan-dupecheck, plan-edge-audit, the
   three plan-edge-index skills, bugs-import and bugs-close.
   They work on the `plan/` of whatever repo the session is in,
