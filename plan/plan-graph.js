@@ -968,11 +968,24 @@ function fPrintMines(oItems, osFilter, osRoot) {
  *   The root dir is the last argument in every mode; --edges, --prose,
  *   --mine and --types take an optional filter before it and --outline
  *   an optional depth (an argument holding a plan.json is a root,
- *   anything else is the option).
+ *   anything else is the option). Reject unknown modes before loading
+ *   the plan so a typo cannot be mistaken for a ready report.
  * @returns {void}
  **************************************************************************/
 function fMain() {
-  const osMode = process.argv[2] || '--ready';
+  const aModes = [
+    '--ready', '--blocked', '--lineage', '--edges', '--outline',
+    '--suspect', '--prose', '--mine', '--liza', '--check',
+    '--check-edges', '--types', '--specless'
+  ];
+  const osMode = process.argv[2] === undefined ? '--ready' : process.argv[2];
+  if (!aModes.includes(osMode)) {
+    console.error('Unknown mode: ' + osMode);
+    console.error('Usage: plan-graph.js [mode [filter] [root]]');
+    console.error('Modes: ' + aModes.join(' '));
+    process.exitCode = 1;
+    return;
+  }
   let osFilter = '';
   let osRoot = process.argv[3] || '.';
   if ((osMode === '--edges' || osMode === '--outline'
